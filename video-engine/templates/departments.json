@@ -1,0 +1,93 @@
+{
+  "breaking_news": {
+    "name": "Breaking News",
+    "accent": "#D71920",
+    "template": "urgent_bulletin",
+    "default_segments": [
+      "channel_opening",
+      "anchor_intro",
+      "breaking_report",
+      "field_report",
+      "anchor_closing",
+      "channel_closing"
+    ]
+  },
+  "investigation": {
+    "name": "Investigation Department",
+    "accent": "#F4C542",
+    "template": "investigative_dossier",
+    "default_segments": [
+      "channel_opening",
+      "anchor_intro",
+      "field_report",
+      "media_insert",
+      "discussion_panel",
+      "anchor_closing",
+      "channel_closing"
+    ]
+  },
+  "sports": {
+    "name": "Sports Department",
+    "accent": "#1E88E5",
+    "template": "sports_desk",
+    "default_segments": [
+      "channel_opening",
+      "anchor_intro",
+      "field_report",
+      "discussion_panel",
+      "anchor_closing",
+      "channel_closing"
+    ]
+  },
+  "entertainment": {
+    "name": "Entertainment Department",
+    "accent": "#C2185B",
+    "template": "velvet_carpet",
+    "default_segments": [
+      "channel_opening",
+      "anchor_intro",
+      "field_report",
+      "anchor_closing",
+      "channel_closing"
+    ]
+  },
+  "weather": {
+    "name": "Friendship Weather Department",
+    "accent": "#00897B",
+    "template": "doppler_radar",
+    "default_segments": [
+      "channel_opening",
+      "anchor_intro",
+      "breaking_report",
+      "anchor_closing",
+      "channel_closing"
+    ]
+  },
+  "debate": {
+    "name": "Debate & Discussion",
+    "accent": "#D71920",
+    "template": "crosstalk_panel",
+    "default_segments": [
+      "channel_opening",
+      "anchor_intro",
+      "discussion_panel",
+      "anchor_closing",
+      "channel_closing"
+    ]
+  },
+  "special_reports": {
+    "name": "Special Reports",
+    "accent": "#F4C542",
+    "template": "primetime_documentary",
+    "default_segments": [
+      "channel_opening",
+      "anchor_intro",
+      "breaking_report",
+      "field_report",
+      "media_insert",
+      "discussion_panel",
+      "anchor_closing",
+      "channel_closing"
+    ]
+  }
+}

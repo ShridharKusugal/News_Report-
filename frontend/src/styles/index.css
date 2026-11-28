@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --st-red: #D71920;
+    --st-deep-red: #A80F17;
+    --st-white: #FFFFFF;
+    --st-black: #111111;
+    --st-navy: #101B2B;
+    --st-grey: #F2F2F2;
+    --st-gold: #F4C542;
+  }
+
+  body {
+    font-family: 'Inter', 'Noto Sans Kannada', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@keyframes sochTicker {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.fnn-ticker-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: sochTicker 40s linear infinite;
+}
+
+.fnn-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.fnn-live-dot {
+  animation: livePulse 1.3s ease-in-out infinite;
+}

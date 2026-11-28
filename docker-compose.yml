@@ -1,0 +1,86 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fnn_postgres
+    environment:
+      POSTGRES_USER: fnn_user
+      POSTGRES_PASSWORD: fnn_password
+      POSTGRES_DB: fnn_newsroom
+    ports:
+      - "5432:5432"
+    volumes:
+      - fnn_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fnn_user -d fnn_newsroom"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: fnn_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.backend
+    container_name: fnn_backend
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://fnn_user:fnn_password@postgres:5432/fnn_newsroom
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      USE_CELERY_WORKER: "true"
+    ports:
+      - "8000:8000"
+    volumes:
+      - fnn_media_storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.worker
+    container_name: fnn_worker
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://fnn_user:fnn_password@postgres:5432/fnn_newsroom
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      USE_CELERY_WORKER: "true"
+    volumes:
+      - fnn_media_storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../infrastructure/docker/Dockerfile.frontend
+    container_name: fnn_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  fnn_postgres_data:
+  fnn_media_storage:

@@ -1,0 +1,23 @@
+{
+  "name": "fnn-24x7-video-engine-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion broadcast graphics and templates for FNN 24x7 - Friendship News Network",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:opening": "remotion render src/index.ts ChannelOpening out/opening.mp4",
+    "render:closing": "remotion render src/index.ts ChannelClosing out/closing.mp4",
+    "render:lower-third": "remotion render src/index.ts LowerThirdOverlay out/lower-third.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.240",
+    "@remotion/renderer": "^4.0.240",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.240"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.2"
+  }
+}
